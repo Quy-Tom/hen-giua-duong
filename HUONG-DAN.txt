@@ -1,0 +1,46 @@
+HẸN GIỮA ĐƯỜNG — CÀI THÀNH APP (iPhone, Android, Windows)
+==========================================================
+Đây là app web cài được (PWA). Đưa lên mạng 1 lần (miễn phí), sau đó cài lên mọi máy
+như app thật: có icon, mở toàn màn hình, không thanh địa chỉ.
+
+BƯỚC 1. ĐƯA APP LÊN MẠNG MIỄN PHÍ (GitHub Pages, khoảng 5 phút, làm 1 lần)
+---------------------------------------------------------------------------
+1. Vào github.com, đăng nhập (chưa có thì đăng ký miễn phí).
+2. Bấm "+" góc trên → New repository → đặt tên: hen-giua-duong → Public → Create repository.
+3. Trong repo mới, bấm "uploading an existing file" → kéo TẤT CẢ file và thư mục icons
+   trong thư mục app vào (index.html, app.css, app.js, sw.js, manifest.webmanifest, icons/...)
+   → Commit changes.
+4. Settings → Pages → Source: "Deploy from a branch" → Branch: main, thư mục / (root) → Save.
+5. Đợi 1-2 phút, trang sẽ hiện địa chỉ app, dạng:
+      https://TEN-GITHUB-CUA-BAN.github.io/hen-giua-duong/
+   Gửi địa chỉ này cho bạn bè là ai cũng cài được.
+
+(Nếu dùng dòng lệnh: git init, git add ., git commit, git push lên repo trên là được.)
+
+BƯỚC 2. CÀI LÊN MÁY
+--------------------
+iPhone (phải dùng Safari):
+  Mở địa chỉ app → nút Chia sẻ (ô vuông có mũi tên) → "Thêm vào MH chính" → Thêm.
+Android (Chrome):
+  Mở địa chỉ app → bấm nút "Cài app" trên thanh trên cùng của app
+  (hoặc menu ⋮ → "Cài đặt ứng dụng" / "Thêm vào màn hình chính").
+Windows (Chrome hoặc Edge):
+  Mở địa chỉ app → bấm "Cài app" (hoặc biểu tượng cài đặt ở cuối thanh địa chỉ).
+  App có cửa sổ riêng, icon trên Start và taskbar.
+
+LẦN ĐẦU MỞ
+-----------
+- Bấm "Vị trí của tôi" thì máy hỏi quyền vị trí → Cho phép.
+- Danh sách người trong nhóm được nhớ trên máy, lần sau mở vẫn còn.
+
+CẬP NHẬT APP SAU NÀY
+--------------------
+Sửa file rồi tải lên lại repo (đè file cũ). Mở app lần tiếp theo là có bản mới.
+Nếu đổi nội dung nhiều, sửa CACHE = 'hgd-v1' trong sw.js thành 'hgd-v2'.
+
+DỮ LIỆU DÙNG
+------------
+- Bản đồ: Esri World Street Map (dự phòng: OpenStreetMap France), ảnh vệ tinh Esri.
+- Tìm địa chỉ: Nominatim (OpenStreetMap).  Danh sách quán: Overpass (OpenStreetMap).
+- Thời gian đi: OSRM (máy chủ thử nghiệm công cộng).
+Các dịch vụ này miễn phí cho cá nhân dùng ít; đừng dùng app cho mục đích thương mại lớn.

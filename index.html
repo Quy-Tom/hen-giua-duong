@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hẹn giữa đường</title>
+<meta name="description" content="Tìm quán hẹn công bằng cho cả nhóm: không ai phải đi xa hơn hẳn.">
+<meta name="theme-color" content="#e8553e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hẹn giữa đường">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map" aria-label="Bản đồ"></div>
+
+<header class="appbar">
+  <img src="icons/icon-192.png" alt="" class="logo">
+  <div class="brand"><b>Hẹn giữa đường</b><small>Hẹn ở đâu cho công bằng?</small></div>
+  <button id="install" class="chip-btn" hidden>Cài app</button>
+</header>
+
+<div id="ios-tip" class="tip" hidden>
+  <span>Cài lên iPhone: bấm <b>Chia sẻ</b> <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v9M3.5 4.5 7 1l3.5 3.5M2 7v8h10V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> rồi <b>Thêm vào MH chính</b></span>
+  <button id="ios-x" aria-label="Đóng">×</button>
+</div>
+
+<section id="sheet" aria-label="Bảng điều khiển">
+  <div id="handle" role="button" tabindex="0" aria-label="Kéo lên hoặc xuống"><i></i></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-group" class="on" aria-selected="true">Nhóm <span id="count">0</span></button>
+    <button role="tab" id="tab-res" aria-selected="false" disabled>Gợi ý <span id="rcount"></span></button>
+  </nav>
+
+  <div class="panel" id="p-group">
+    <form class="search" id="sform">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="q" placeholder="Thêm người: gõ địa chỉ của họ" autocomplete="off" enterkeyhint="search" aria-label="Tìm địa chỉ">
+      <button type="submit">Tìm</button>
+    </form>
+    <ul id="results"></ul>
+    <div class="quick">
+      <button type="button" id="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>Vị trí của tôi</button>
+      <button type="button" id="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><span>Chạm trên bản đồ</span></button>
+    </div>
+
+    <ul id="people"></ul>
+
+    <h2>Đi đâu?</h2>
+    <div class="cats" id="cats"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="panel" id="p-res" hidden>
+    <p id="rsum" class="rsum"></p>
+    <div id="out"></div>
+    <p class="note">Dữ liệu quán lấy từ OpenStreetMap, có thể thiếu quán mới hoặc quán đã đóng. Thời gian tính theo đường xe chạy, chưa tính kẹt xe.</p>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="cta">
+    <p id="status" role="status"></p>
+    <button id="go" type="button" disabled>Tìm chỗ hẹn công bằng</button>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

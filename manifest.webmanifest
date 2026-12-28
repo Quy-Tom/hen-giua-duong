@@ -1,0 +1,17 @@
+{
+  "name": "Hẹn giữa đường",
+  "short_name": "Hẹn giữa đường",
+  "description": "Tìm quán hẹn công bằng cho cả nhóm: không ai phải đi xa hơn hẳn.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ef",
+  "theme_color": "#e8553e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
